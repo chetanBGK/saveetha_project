@@ -3,13 +3,12 @@ package com.saveetha.saveethaService;
 import com.saveetha.entity.Student;
 import com.saveetha.respository.StudentRepo;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class StudentService {
+public class StudentServiceImpl implements StudentService {
 
     @Autowired
     StudentRepo studentRepo;
@@ -32,6 +31,7 @@ public class StudentService {
               return "Student not found";
           }
           studentRepo.deleteById(id);
+
           return "Student deleted successfully";
     }
 
@@ -46,4 +46,14 @@ public class StudentService {
           studentRepo.save(existingStudent);
           return existingStudent;
     }
+
+    public List<Student> findByName(String name) {
+          return studentRepo.getByName(name);
+    }
+
+    public List<Student> addAllStudents(List<Student> studentList)
+    {
+        return studentRepo.saveAll(studentList);
+    }
+
 }

@@ -2,13 +2,14 @@ package com.saveetha.controllers;
 
 import com.saveetha.entity.Student;
 import com.saveetha.saveethaService.StudentService;
-import jdk.javadoc.doclet.StandardDoclet;
+//import com.saveetha.saveethaService.StudentServiceImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+
 public class SaveethaController {
 
     @Autowired
@@ -50,4 +51,16 @@ public class SaveethaController {
     public Student updateStudent(@PathVariable int id, @RequestBody Student student){
         return studentService.updateStudent(id,student);
     }
+
+    @GetMapping("getbyname/{name}")
+    public List<Student> findByName(@PathVariable String name){
+        return studentService.findByName(name);
+    }
+
+    @PostMapping("addallstudents")
+    public List<Student> addAllStudents(@RequestBody List<Student> studentList)
+    {
+        return studentService.addAllStudents(studentList);
+    }
 }
+
